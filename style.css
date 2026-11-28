@@ -1,0 +1,127 @@
+:root {
+  color-scheme: dark;
+  --bg: #050609;
+  --panel: #090c12;
+  --line: rgba(107, 133, 157, 0.28);
+  --text: #dce8ed;
+  --muted: #82919d;
+  --cyan: #70e6e4;
+  --pink: #ff6fae;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; background: var(--bg); }
+
+body {
+  min-width: 280px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(20, 39, 54, 0.34), transparent 48%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 4px),
+    #050609;
+  font-family: "Courier New", Courier, monospace;
+}
+
+button { font: inherit; }
+
+.page-shell {
+  width: min(100%, 620px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: max(15px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.topline, .footer-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #91a4af;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+}
+
+.topline { padding: 5px 2px 13px; border-bottom: 1px solid var(--line); }
+.topline-center { color: #536574; }
+.live-indicator { display: inline-flex; align-items: center; gap: 6px; }
+.live-indicator i { width: 6px; height: 6px; border-radius: 50%; background: #69e9ae; box-shadow: 0 0 9px #69e9ae; }
+
+.gift-panel {
+  width: 100%;
+  margin: auto 0;
+  padding: 18px 0 15px;
+  border: 1px solid rgba(107, 133, 157, 0.19);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(11, 16, 23, 0.88), rgba(5, 7, 11, 0.9));
+  box-shadow: 0 18px 60px rgba(0,0,0,0.38), inset 0 0 35px rgba(61, 106, 131, 0.045);
+  overflow: hidden;
+}
+
+.screen-heading { text-align: center; padding: 0 12px 14px; }
+.eyebrow { margin: 0 0 7px; color: #7b9aa5; font-size: 9px; letter-spacing: 0.2em; }
+h1 { margin: 0; font-size: clamp(25px, 7vw, 34px); font-weight: 400; letter-spacing: 0.08em; }
+h1 span { color: #ff8ab9; text-shadow: 0 0 18px rgba(255, 92, 163, 0.38); }
+.screen-subtitle { margin: 7px 0 0; color: #85939d; font-size: 10px; letter-spacing: 0.06em; }
+
+.canvas-frame {
+  position: relative;
+  width: min(100% - 20px, 440px);
+  margin: 0 auto;
+  border: 1px solid rgba(100, 157, 174, 0.2);
+  background: #030508;
+  box-shadow: 0 0 28px rgba(35, 105, 125, 0.09), inset 0 0 25px rgba(0,0,0,0.8);
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 420 / 760;
+  image-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.corner { position: absolute; width: 11px; height: 11px; pointer-events: none; border-color: rgba(112, 230, 228, 0.65); }
+.corner-tl { top: 5px; left: 5px; border-top: 1px solid; border-left: 1px solid; }
+.corner-tr { top: 5px; right: 5px; border-top: 1px solid; border-right: 1px solid; }
+.corner-bl { bottom: 5px; left: 5px; border-bottom: 1px solid; border-left: 1px solid; }
+.corner-br { bottom: 5px; right: 5px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.controls { min-height: 56px; padding: 13px 12px 0; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+.status-text { margin: 0; color: #6f8996; font-size: 9px; letter-spacing: 0.16em; text-align: center; }
+.start-button {
+  min-height: 38px;
+  padding: 0 19px;
+  border: 1px solid rgba(112, 230, 228, 0.58);
+  border-radius: 3px;
+  color: #bdf9f0;
+  background: rgba(21, 57, 62, 0.2);
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  cursor: pointer;
+  transition: background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.start-button span { padding-left: 8px; color: var(--pink); font-size: 16px; }
+.start-button:hover, .start-button:focus-visible { outline: none; background: rgba(34, 100, 104, 0.32); box-shadow: 0 0 18px rgba(112, 230, 228, 0.16); }
+.start-button:active { transform: translateY(1px); }
+.start-button.is-hidden { display: none; }
+
+.footer-line { padding: 13px 2px 0; border-top: 1px solid var(--line); font-size: 8px; letter-spacing: 0.1em; }
+
+@media (max-width: 380px) {
+  .page-shell { padding-left: 10px; padding-right: 10px; }
+  .topline, .footer-line { font-size: 7px; }
+  .gift-panel { padding-top: 14px; }
+  .screen-subtitle { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
